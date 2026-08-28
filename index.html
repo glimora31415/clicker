@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Clicker</title>
+  <style>
+  body {
+      background-color: lightblue;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    button {
+      background-color: blue;
+      color: white;
+    }
+    #popupBackground {
+      display: none;
+      background-color: white;
+    }
+    #shop {
+      display: none;
+      background-color: white;
+    }
+  </style>
+</head>
+<body>
+  <script>
+  let score = 0;
+  let increase = 1;
+  if (localStorage.getItem("High") === null) {
+    localStorage.setItem("High", 0);
+  }
+    
+  function increaseScore() {
+    score += increase;
+    
+    document.getElementById("score").textContent = score;
+    
+    if (score > localStorage.getItem("High")) {
+      localStorage.setItem("High", score);
+    }
+    
+    document.getElementById("high").textContent = `High score: ${localStorage.getItem("High")}`;
+    
+    if (score < 10) {
+      document.getElementById("congrats").textContent = "Start!";
+    } else if (score % 50 <= 9) {
+      document.getElementById("congrats").textContent = `Congrats! You reached ${score - score % 10} clicks!`;
+    } else {
+      document.getElementById("congrats").textContent = "";
+    }
+  }
+  
+  function reset() {
+    let reset_check = prompt("Are you sure you want to reset your score? (yes/no)");
+      if (reset_check === "yes") {
+        score = 0;
+      
+      document.getElementById("score").textContent = 0;
+    }
+  }
+
+  function resetHigh() {
+    let reset_check = prompt("Are you sure you want to reset your high score? (yes/no)");
+    
+    if (reset_check === "yes") {
+      localStorage.setItem("High", 0);
+      
+      score = 0;
+      
+      document.getElementById("high").textContent = "High score: 0";
+      
+      document.getElementById("score").textContent = 0;
+    }
+  }
+  </script>
+  <p id="congrats">Start!</p>
+  <h5 id="high"></h5>
+  <h1 id="score">0</h1>
+  <button onclick="increaseScore()">Click me!</button><br>
+  <button onclick="reset()">Reset score</button><br>
+  <button onclick="resetHigh()">Reset highscore</button>
+</body>
+</html>
