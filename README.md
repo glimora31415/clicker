@@ -1,1 +1,1 @@
-# my-clicker-game
+# clicker
