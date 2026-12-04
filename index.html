@@ -75,12 +75,29 @@
       document.getElementById("score").textContent = 0;
     }
   }
+    
+  function openShop() {
+    document.getElementById("popupBackground").style.display = "block"
+    document.getElementById("shop").style.display = "block";
+  }
+  
+  function closeShop() {
+    document.getElementById("popupBackground").style.display = "none";
+    document.getElementById("shop").style.display = "none";
+  }
   </script>
+  <button onclick="openShop()">Shop*</button><br><br>
   <p id="congrats">Start!</p>
   <h5 id="high"></h5>
   <h1 id="score">0</h1>
   <button onclick="increaseScore()">Click me!</button><br>
   <button onclick="reset()">Reset score</button><br>
-  <button onclick="resetHigh()">Reset highscore</button>
+  <button onclick="resetHigh()">Reset highscore</button><br>
+  <div id="popupBackground">
+    <div id="shop">
+      <h1>SHOP (*WIP)</h1>
+      <button onclick="closeShop()">CLOSE</button>
+    </div>
+  </div>
 </body>
 </html>
